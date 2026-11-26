@@ -20,7 +20,17 @@ if "\n" in text or "\r" in text:
     raise SystemExit("label must be a single line")
 if not text.strip():
     raise SystemExit("label must not be only whitespace")
+if any(ord(ch) < 0x20 and ch not in "\t" for ch in text):
+    raise SystemExit("label must not contain control characters")
+if not text.startswith("WARNING:"):
+    raise SystemExit("label must read as a warning label")
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-    f.write(text)
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
+if __name__ == "__main__":
+    main()
